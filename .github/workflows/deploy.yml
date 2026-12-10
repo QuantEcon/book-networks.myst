@@ -34,15 +34,23 @@ jobs:
         with:
           node-version: 22.x
       - uses: oven-sh/setup-bun@v2
-      - name: Install MyST Markdown (QuantEcon fork, qe-v14)
-        # The same renderer the book's checks were run against: book-mode
-        # numbering, shared and section-scoped proof counters, (i)/(a) list
-        # parsing. See https://github.com/QuantEcon/mystmd/blob/main/quantecon/README.md
+      - name: Install MyST Markdown (QuantEcon fork, qe-v16)
+        # The QuantEcon fork: book-mode numbering, shared and section-scoped
+        # proof counters, (i)/(a) list parsing. See
+        # https://github.com/QuantEcon/mystmd/blob/main/quantecon/README.md
+        # The book's checks were run against qe-v14. qe-v16 (mystmd 1.15.0,
+        # with unified 11) was validated against it on 2026-12-10: both built
+        # this edition (QuantEcon/book-networks.mystmd at 1628f68) with
+        # exit 0 and identical warnings, numbering, cross-references and
+        # search index, and every page's markup is the same once React's
+        # invisible `<!-- -->` separators and per-build ids are set aside.
+        # The difference: unified 11 merges a reference's "Section " and "2.1"
+        # into one text node.
         working-directory: /tmp
         run: |
           git clone https://github.com/QuantEcon/mystmd.git qe-mystmd
           cd qe-mystmd
-          git checkout qe-v14
+          git checkout qe-v16
           bun install
           bun run build
           npm install -g /tmp/qe-mystmd/packages/mystmd
