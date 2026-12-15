@@ -5,13 +5,12 @@
 # its pull request before it deploys.
 version: 1
 site:
-  # QuantEcon's build of the book theme: upstream book-theme 1.4.1 plus a
-  # proof-header fix this book does not use (QuantEcon/mystmd#149). Pinned to
-  # a release: `template: book-theme` takes upstream's latest at every build,
-  # and its next release will not run under the mystmd this edition pins.
-  template: https://github.com/QuantEcon/myst-theme/releases/download/qe-v1/book-theme.zip
+  # The QuantEcon book theme, pinned to a release. It draws the (i)/(a) list
+  # markers, captions and dark-mode figures itself, and opens in the light
+  # colour scheme unless the reader has chosen otherwise with its toggle.
+  template: https://github.com/QuantEcon/quantecon-theme.mystmd/releases/download/book-v0.1.1/quantecon-theme-book.zip
   options:
-    style: book.css
+    default_color_scheme: light
     # base_url comes from BASE_URL in the deploy workflow
   parts:
     footer: |

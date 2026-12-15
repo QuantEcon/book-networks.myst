@@ -59,10 +59,6 @@ jobs:
         with:
           engine: mystmd
           source-dir: .
-      - name: Default to the light theme
-        env:
-          BUILD_PATH: ${{ steps.build.outputs.build-path }}
-        run: python3 .github/light_default.py "$BUILD_PATH"
       - uses: actions/upload-artifact@v7
         with:
           name: html
@@ -164,13 +160,6 @@ jobs:
         with:
           engine: mystmd
           source-dir: .
-      - name: Default to the light theme
-        # The theme follows the reader's OS colour scheme unless they have
-        # used its toggle; dark mode does not suit the figures. This makes
-        # light the default and keeps the toggle working.
-        env:
-          BUILD_PATH: ${{ steps.build.outputs.build-path }}
-        run: python3 .github/light_default.py "$BUILD_PATH"
       - uses: quantecon/actions/publish-gh-pages@v0
         id: publish
         with:
