@@ -44,6 +44,10 @@ project:
   downloads:
     - file: economic-networks.pdf
       title: PDF version
+    # The Chinese translation is this repository's own file, not generated
+    # from the LaTeX source. The theme shows only the first PDF for now.
+    - file: economic-networks-zh.pdf
+      title: 中文版 PDF
   bibliography:
     - references.bib
   # Book-mode numbering as in print: chapters 1-5, then the appendix as
