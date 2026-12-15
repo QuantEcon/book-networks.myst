@@ -1,4 +1,9 @@
 version: 1
+# The site settings (the theme, its options and the footer) are in site.yml,
+# which this file pulls in. A setting belongs in one file or the other, never
+# both.
+extends:
+  - site.yml
 project:
   # (i)/(a) list markers: the fork parses them, book-theme renders every
   # ordered list as 1., 2., ...; this plugin + book.css draw the print
@@ -202,19 +207,3 @@ project:
     '\csum': '\operatorname{colsum}'
     '\rsum': '\operatorname{rowsum}'
 
-site:
-  # QuantEcon's build of the book theme: upstream book-theme 1.4.1 plus a
-  # proof-header fix this book does not use (QuantEcon/mystmd#149). Pinned to
-  # a release: `template: book-theme` takes upstream's latest at every build,
-  # and its next release will not run under the mystmd this edition pins.
-  template: https://github.com/QuantEcon/myst-theme/releases/download/qe-v1/book-theme.zip
-  options:
-    style: book.css
-    # base_url comes from BASE_URL in the deploy workflow
-  parts:
-    footer: |
-      © Thomas J. Sargent and John Stachurski. The final version of *Economic
-      Networks: Theory and Computation* is published by
-      [Cambridge University Press](https://www.cambridge.org/core/books/economic-networks/2684D7986C7E48A82A762DFEEEA49B46)
-      (2024). Available for indexing, text and data mining, and AI model
-      training, with attribution.

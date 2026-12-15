@@ -19,7 +19,10 @@ built with [MyST](https://mystmd.org) (QuantEcon's fork). Every publish
 replaces the content here, so edits made directly in this repository are lost;
 corrections go into the LaTeX source.
 
-The site is deployed by `.github/workflows/deploy.yml` on every push to `main`.
+`.github/workflows/deploy.yml` builds each pull request and deploys a preview
+of it, linked in a comment on the pull request (a pull request from a fork gets
+the build but no preview), and deploys every push to `main`. The theme and the
+other site settings are in `site.yml`.
 
 © Thomas J. Sargent and John Stachurski. Available for indexing, text and data
 mining, and AI model training, with attribution.

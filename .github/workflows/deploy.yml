@@ -1,39 +1,129 @@
-name: Deploy the web edition to GitHub Pages
+name: Build, preview and deploy the web edition
 
-# The content is generated in the private source repository and pushed here
-# by mystmd/scripts/publish.sh; this workflow only builds and deploys it.
+# This repository runs its own build. A pull request is built and previewed on
+# Cloudflare, with a link in a comment on the pull request; a push to main is
+# built, deployed to GitHub Pages and read back from the live site. Both use
+# QuantEcon/actions.
+#
+# The pages themselves are generated from the book's LaTeX source in a separate
+# repository. Until that source publishes by pull request, its publish script
+# replaces every file here, this workflow included, so that script is not to be
+# run.
 
 on:
+  pull_request:
   push:
     branches: [main]
   workflow_dispatch:
 
-env:
-  BASE_URL: /${{ github.event.repository.name }}
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
+# One run at a time for each pull request, the newest push winning, so a
+# preview always shows the pull request's latest commit. On main, a deploy that
+# has started finishes, and the next one waits its turn.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    # A pull request's build, for the preview: read access only, no secrets.
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
         with:
           node-version: 22.x
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+      - name: Install MyST Markdown (QuantEcon fork, qe-v16)
+        # The same renderer as the deploy below.
+        working-directory: /tmp
+        run: |
+          git clone https://github.com/QuantEcon/mystmd.git qe-mystmd
+          cd qe-mystmd
+          git checkout qe-v16
+          bun install
+          bun run build
+          npm install -g /tmp/qe-mystmd/packages/mystmd
+          myst --version
+      - uses: quantecon/actions/build-lectures@v0
+        id: build
+        env:
+          # The preview is served from the root of its own address.
+          BASE_URL: ''
+        with:
+          engine: mystmd
+          source-dir: .
+      - name: Default to the light theme
+        env:
+          BUILD_PATH: ${{ steps.build.outputs.build-path }}
+        run: python3 .github/light_default.py "$BUILD_PATH"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: html
+          path: ${{ steps.build.outputs.build-path }}
+          include-hidden-files: true
+          if-no-files-found: error
+
+  preview:
+    # Deploys the build as a preview, as a new version of the
+    # book-networks-preview Worker, at
+    # https://pr-<number>-book-networks-preview.quantecon.workers.dev. Only this
+    # job holds the Worker's token, and it runs no code from the repository. A
+    # pull request from a fork, or from Dependabot, gets no secrets: the action
+    # then deploys nothing and says so.
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write   # the comment with the preview's link
+    steps:
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v8
+        with:
+          name: html
+          path: _build/html
+      - uses: quantecon/actions/preview-cloudflare@v0
+        with:
+          cloudflare-api-token: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
+          cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          worker-name: book-networks-preview
+          account-subdomain: quantecon
+          build-dir: _build/html
+          # The book's pages are at the repository root, which change
+          # detection can't take as its directory, so it is off and the
+          # comment gives the preview's address. With no checkout, this job
+          # holds no file from the repository.
+          lectures-dir: ''
+
+  deploy:
+    # A push to main: build, deploy to GitHub Pages, and read the deploy back
+    # from the live site. This job holds the Pages permissions while it
+    # builds; it runs only what main holds.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write      # the Pages deploy
+      id-token: write   # the Pages deploy's OIDC token
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page-url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - name: Install MyST Markdown (QuantEcon fork, qe-v16)
         # The QuantEcon fork: book-mode numbering, shared and section-scoped
         # proof counters, (i)/(a) list parsing. See
@@ -55,17 +145,26 @@ jobs:
           bun run build
           npm install -g /tmp/qe-mystmd/packages/mystmd
           myst --version
-      - name: Build HTML
-        run: myst build --html
+      - uses: actions/configure-pages@v6
+        id: pages
+      - uses: quantecon/actions/build-lectures@v0
+        id: build
+        env:
+          # The site's base path, from the Pages settings: the repository path
+          # at the github.io address, and empty once a custom domain serves
+          # the site from its root.
+          BASE_URL: ${{ steps.pages.outputs.base_path }}
+        with:
+          engine: mystmd
+          source-dir: .
       - name: Default to the light theme
         # The theme follows the reader's OS colour scheme unless they have
         # used its toggle; dark mode does not suit the figures. This makes
         # light the default and keeps the toggle working.
-        run: python3 .github/light_default.py _build/html
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        env:
+          BUILD_PATH: ${{ steps.build.outputs.build-path }}
+        run: python3 .github/light_default.py "$BUILD_PATH"
+      - uses: quantecon/actions/publish-gh-pages@v0
+        id: publish
         with:
-          path: _build/html
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+          build-dir: ${{ steps.build.outputs.build-path }}
