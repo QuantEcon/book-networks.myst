@@ -26,7 +26,7 @@ project:
     - name: John Stachurski
       affiliations:
         - National Graduate Institute for Policy Studies (GRIPS)
-  # The Cambridge University Press edition; the theme shows it on every page.
+  # The Cambridge University Press edition; the theme shows it on the cover.
   doi: 10.1017/9781009456340
   subject: Economics
   venue:

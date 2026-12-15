@@ -6,8 +6,9 @@
 version: 1
 site:
   # The QuantEcon book theme, pinned to a release. It draws the (i)/(a) list
-  # markers, captions and dark-mode figures itself, and opens in the light
-  # colour scheme unless the reader has chosen otherwise with its toggle.
+  # markers and captions itself, gives images inside figures a white ground in
+  # the dark colour scheme, and opens in the light colour scheme unless the
+  # reader has chosen otherwise with its toggle.
   template: https://github.com/QuantEcon/quantecon-theme.mystmd/releases/download/book-v0.1.1/quantecon-theme-book.zip
   options:
     default_color_scheme: light
