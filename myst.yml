@@ -6,6 +6,10 @@ extends:
   - site.yml
 project:
   title: "Economic Networks: Theory and Computation"
+  # The art on the cover's drawn book, and the image when a page is shared:
+  # the network picture from networks.quantecon.org, at 1200px. It is kept in
+  # images/, not figures/, which the publish from the LaTeX source replaces.
+  thumbnail: images/cover-network.jpg
   description: >-
     An introduction to economic networks for students and researchers in
     economics and applied mathematics, emphasizing quantitative modeling with
