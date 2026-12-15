@@ -90,7 +90,9 @@ jobs:
         with:
           name: html
           path: _build/html
-      - uses: quantecon/actions/preview-cloudflare@v0
+      # Pinned to v0.25.0, the first release whose preview-cloudflare deploys to
+      # a Worker, until its rollback window closes (2026-12-20); then back to v0.
+      - uses: quantecon/actions/preview-cloudflare@v0.25.0
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
