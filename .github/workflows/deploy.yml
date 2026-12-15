@@ -5,10 +5,10 @@ name: Build, preview and deploy the web edition
 # built, deployed to GitHub Pages and read back from the live site. Both use
 # QuantEcon/actions.
 #
-# The pages themselves are generated from the book's LaTeX source in a separate
-# repository. Until that source publishes by pull request, its publish script
-# replaces every file here, this workflow included, so that script is not to be
-# run.
+# The chapter pages, references, figures and PDF are generated from the book's
+# LaTeX source in a separate repository, whose publish script opens a pull
+# request here that changes only those files. This workflow, site.yml, myst.yml
+# and the front pages are this repository's own, and change by pull request here.
 
 on:
   pull_request:
