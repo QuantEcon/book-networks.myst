@@ -14,5 +14,5 @@ text is suitable for a one-semester course, taught either to advanced
 undergraduate students who are comfortable with linear algebra or to
 beginning graduate students.
 
-A PDF of the book can be downloaded from the menu at the top of each page, or
-from [networks.quantecon.org](https://networks.quantecon.org).
+A PDF of the book can be downloaded from the cover of this edition, or from
+[networks.quantecon.org](https://networks.quantecon.org).

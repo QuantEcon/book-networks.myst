@@ -12,6 +12,8 @@ site:
   template: https://github.com/QuantEcon/quantecon-theme.mystmd/releases/download/book-v0.1.1/quantecon-theme-book.zip
   options:
     default_color_scheme: light
+    # For the canonical link, og:url and the URLs in sitemap.xml and robots.txt.
+    site_url: https://book-networks.quantecon.org
     # base_url comes from BASE_URL in the deploy workflow
   parts:
     footer: |
