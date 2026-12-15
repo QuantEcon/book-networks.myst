@@ -7,7 +7,8 @@ name: Build, preview and deploy the web edition
 #
 # The pages themselves are generated from the book's LaTeX source in a separate
 # repository. Until that source publishes by pull request, its publish script
-# replaces every file here, this workflow included, so it is not run.
+# replaces every file here, this workflow included, so that script is not to be
+# run.
 
 on:
   pull_request:
@@ -38,7 +39,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22.x
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - name: Install MyST Markdown (QuantEcon fork, qe-v16)
         # The same renderer as the deploy below.
         working-directory: /tmp
@@ -82,25 +83,24 @@ jobs:
       contents: read
       pull-requests: write   # the comment with the preview's link
     steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: '24'
       - uses: actions/download-artifact@v8
         with:
           name: html
           path: _build/html
-      - uses: quantecon/actions/preview-workers@v0
+      - uses: quantecon/actions/preview-cloudflare@v0
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           worker-name: book-networks-preview
           account-subdomain: quantecon
           build-dir: _build/html
-          # The comment's links to changed pages assume Jupyter Book's layout,
-          # so they are off: the comment gives the preview's address.
+          # The book's pages are at the repository root, which change
+          # detection can't take as its directory, so it is off and the
+          # comment gives the preview's address. With no checkout, this job
+          # holds no file from the repository.
           lectures-dir: ''
 
   deploy:
@@ -123,7 +123,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22.x
-      - uses: oven-sh/setup-bun@v2
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       - name: Install MyST Markdown (QuantEcon fork, qe-v16)
         # The QuantEcon fork: book-mode numbering, shared and section-scoped
         # proof counters, (i)/(a) list parsing. See
