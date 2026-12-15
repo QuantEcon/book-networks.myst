@@ -8,7 +8,8 @@ name: Build, preview and deploy the web edition
 # The chapter pages, references, figures and PDF are generated from the book's
 # LaTeX source in a separate repository, whose publish script opens a pull
 # request here that changes only those files. This workflow, site.yml, myst.yml
-# and the front pages are this repository's own, and change by pull request here.
+# and hand-written pages such as index.md are this repository's own, and change
+# by pull request here.
 
 on:
   pull_request:
