@@ -40,13 +40,13 @@ jobs:
         with:
           node-version: 22.x
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Install MyST Markdown (QuantEcon fork, qe-v16)
+      - name: Install MyST Markdown (QuantEcon fork, qe-v17)
         # The same renderer as the deploy below.
         working-directory: /tmp
         run: |
           git clone https://github.com/QuantEcon/mystmd.git qe-mystmd
           cd qe-mystmd
-          git checkout qe-v16
+          git checkout qe-v17
           bun install
           bun run build
           npm install -g /tmp/qe-mystmd/packages/mystmd
@@ -90,7 +90,9 @@ jobs:
         with:
           name: html
           path: _build/html
-      - uses: quantecon/actions/preview-cloudflare@v0
+      # Pinned to v0.25.0, the first release whose preview-cloudflare deploys to
+      # a Worker, until its rollback window closes (2026-12-20); then back to v0.
+      - uses: quantecon/actions/preview-cloudflare@v0.25.0
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -124,7 +126,7 @@ jobs:
         with:
           node-version: 22.x
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Install MyST Markdown (QuantEcon fork, qe-v16)
+      - name: Install MyST Markdown (QuantEcon fork, qe-v17)
         # The QuantEcon fork: book-mode numbering, shared and section-scoped
         # proof counters, (i)/(a) list parsing. See
         # https://github.com/QuantEcon/mystmd/blob/main/quantecon/README.md
@@ -136,11 +138,16 @@ jobs:
         # invisible `<!-- -->` separators and per-build ids are set aside.
         # The difference: unified 11 merges a reference's "Section " and "2.1"
         # into one text node.
+        # qe-v17 (still mystmd 1.15.0) was validated against qe-v16 on
+        # 2026-12-14 by the fork's release test (QuantEcon/test-quantecon-mystmd
+        # run 49280320226), which built this edition at 40a374a with both:
+        # exit 0, identical warnings, numbering and styled lists, and every
+        # site JSON file and HTML page identical.
         working-directory: /tmp
         run: |
           git clone https://github.com/QuantEcon/mystmd.git qe-mystmd
           cd qe-mystmd
-          git checkout qe-v16
+          git checkout qe-v17
           bun install
           bun run build
           npm install -g /tmp/qe-mystmd/packages/mystmd
