@@ -6,10 +6,11 @@
 version: 1
 site:
   # The QuantEcon book theme, pinned to a release. It draws the (i)/(a) list
-  # markers and captions itself, gives images inside figures a white ground in
-  # the dark colour scheme, and opens in the light colour scheme unless the
-  # reader has chosen otherwise with its toggle.
-  template: https://github.com/QuantEcon/quantecon-theme.mystmd/releases/download/book-v0.1.1/quantecon-theme-book.zip
+  # markers and captions itself, gives every content image a white ground in
+  # the dark colour scheme, puts Download PDF and Source in the masthead of
+  # every page, and opens in the light colour scheme unless the reader has
+  # chosen otherwise with its toggle.
+  template: https://github.com/QuantEcon/quantecon-theme.mystmd/releases/download/book-v0.1.2/quantecon-theme-book.zip
   options:
     default_color_scheme: light
     # For the canonical link, og:url and the URLs in sitemap.xml and robots.txt.
