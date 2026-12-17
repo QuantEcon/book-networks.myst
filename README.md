@@ -1,12 +1,14 @@
 # Economic Networks: Theory and Computation (web edition)
 
-**Read it at <https://book-networks.quantecon.org>.**
+**Read it at <https://networks.quantecon.org>.**
 
 Thomas J. Sargent and John Stachurski, *Economic Networks: Theory and
 Computation*. The final version is published by
 [Cambridge University Press](https://www.cambridge.org/core/books/economic-networks/2684D7986C7E48A82A762DFEEEA49B46)
-(2024). The book's companion site, with the PDF and code notebooks, is
-[networks.quantecon.org](https://networks.quantecon.org).
+(2024). This repository also holds the book's PDFs and its code, as Jupyter
+notebooks in [`notebooks/`](notebooks), which use the
+[`quantecon-book-networks`](https://pypi.org/project/quantecon-book-networks/)
+package.
 
 Found an error? Please [open an issue](../../issues).
 
@@ -27,13 +29,14 @@ live here:
 - **This edition's own**: the build (`.github/workflows/deploy.yml`), the site
   settings and theme (`site.yml`), the book's MyST settings and table of
   contents (`myst.yml`), hand-written pages such as `index.md` and
-  `contents.md`, the cover picture in `images/`, and this README. They change
-  by pull request here.
+  `contents.md`, the cover picture in `images/`, the Chinese translation
+  `economic-networks-zh.pdf`, `citation.bib`, the notebooks in `notebooks/`,
+  and this README. They change by pull request here.
 
 `.github/workflows/deploy.yml` builds each pull request and deploys a preview
 of it, linked in a comment on the pull request (a pull request from a fork gets
 the build but no preview), and deploys every push to `main` to
-<https://book-networks.quantecon.org>. Built with [MyST](https://mystmd.org)
+<https://networks.quantecon.org>. Built with [MyST](https://mystmd.org)
 (QuantEcon's fork).
 
 © Thomas J. Sargent and John Stachurski. Available for indexing, text and data
