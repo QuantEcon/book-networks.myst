@@ -26,9 +26,9 @@ live here:
   into the LaTeX source.
 - **This edition's own**: the build (`.github/workflows/deploy.yml`), the site
   settings and theme (`site.yml`), the book's MyST settings and table of
-  contents (`myst.yml`), hand-written pages such as `index.md`, the files the
-  build uses (`book.css`, `fancy-lists.mjs`, `.github/light_default.py`), and
-  this README. They change by pull request here.
+  contents (`myst.yml`), hand-written pages such as `index.md` and
+  `contents.md`, the cover picture in `images/`, and this README. They change
+  by pull request here.
 
 `.github/workflows/deploy.yml` builds each pull request and deploys a preview
 of it, linked in a comment on the pull request (a pull request from a fork gets
