@@ -14,7 +14,7 @@ site:
   options:
     default_color_scheme: light
     # For the canonical link, og:url and the URLs in sitemap.xml and robots.txt.
-    site_url: https://book-networks.quantecon.org
+    site_url: https://networks.quantecon.org
     # base_url comes from BASE_URL in the deploy workflow
     # The Cite menu cites the printed book, so its publisher, not the venue.
     publisher: Cambridge University Press
@@ -29,7 +29,7 @@ site:
     # The masthead's Code menu; "This website's source" is added from
     # project.github. Each item: an absolute link, then its description.
     code: |
-      - [Jupyter notebooks](https://github.com/QuantEcon/book-networks.companion/tree/main/ipynb): The book's code, on GitHub
+      - [Jupyter notebooks](https://github.com/QuantEcon/book-networks.myst/tree/main/notebooks): The book's code, on GitHub
       - [Python package](https://pypi.org/project/quantecon-book-networks/): `quantecon-book-networks`, on PyPI
     # The cover's printed-book card. The list at the end becomes its buttons,
     # the first filled.
