@@ -1,0 +1,39 @@
+# The form behind "Report an error". The cover links to it, and the book
+# theme's per-page link will too, pre-filling the page by its field id:
+#   https://github.com/QuantEcon/book-networks.myst/issues/new?template=erratum.yml&page=<page URL>
+# Keep the ids (page, edition, what) stable: links depend on them.
+name: Report an error
+description: A mistake in the book, on the website, in a PDF or in print.
+title: "Error: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting it. One error per report helps us fix each one.
+  - type: input
+    id: page
+    attributes:
+      label: Where is it?
+      description: The page's web address, or the chapter and page number in a PDF or the printed book.
+      placeholder: A web address, or a chapter and page number
+    validations:
+      required: true
+  - type: dropdown
+    id: edition
+    attributes:
+      label: Which edition?
+      options:
+        - Website
+        - English PDF
+        - 中文 PDF
+        - Printed book (Cambridge University Press)
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What's wrong, and what should it say?
+      description: Quote the sentence or equation, with its number if it has one.
+    validations:
+      required: true
