@@ -18,7 +18,28 @@ site:
     # base_url comes from BASE_URL in the deploy workflow
     # The Cite menu cites the printed book, so its publisher, not the venue.
     publisher: Cambridge University Press
+    # Its BibTeX tab and .bib download use this file as it is.
+    citation_bib: citation.bib
+    # "Report an error" at the end of every page opens the issue form
+    # (.github/ISSUE_TEMPLATE/erratum.yml) with the page filled in. The theme
+    # fills in {url} (from site_url) and {title}, URL-encoded; edition=Website
+    # pre-selects the form's dropdown where GitHub supports it.
+    report_error_url: https://github.com/QuantEcon/book-networks.myst/issues/new?template=erratum.yml&page={url}&edition=Website&title=Error:%20{title}
   parts:
+    # The masthead's Code menu; "This website's source" is added from
+    # project.github. Each item: an absolute link, then its description.
+    code: |
+      - [Jupyter notebooks](https://github.com/QuantEcon/book-networks.companion/tree/main/ipynb): The book's code, on GitHub
+      - [Python package](https://pypi.org/project/quantecon-book-networks/): `quantecon-book-networks`, on PyPI
+    # The cover's printed-book card. The list at the end becomes its buttons,
+    # the first filled.
+    print_edition: |
+      **Cambridge University Press, 2024**
+
+      Structural Analysis in the Social Sciences · [doi:10.1017/9781009456340](https://doi.org/10.1017/9781009456340)
+
+      - [Buy from Cambridge](https://www.cambridge.org/core/books/economic-networks/2684D7986C7E48A82A762DFEEEA49B46)
+      - [Buy on Amazon](https://www.amazon.com/Economic-Networks-Theory-Computation-53/dp/1009456369/)
     footer: |
       © Thomas J. Sargent and John Stachurski. The final version of *Economic
       Networks: Theory and Computation* is published by
