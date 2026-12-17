@@ -32,6 +32,8 @@ project:
         - National Graduate Institute for Policy Studies (GRIPS)
   # The Cambridge University Press edition; the theme shows it on the cover.
   doi: 10.1017/9781009456340
+  # Its year, for the theme's Cite menu. Quoted: mystmd drops a bare 2024.
+  date: "2024"
   subject: Economics
   venue:
     title: QuantEcon
