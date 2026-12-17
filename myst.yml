@@ -42,16 +42,18 @@ project:
   # the site is published from, and there is no edit link.
   github: https://github.com/QuantEcon/book-networks.myst
   edit_url: null
-  # The book as a PDF, copied in by scripts/publish.sh. With two, the theme's
-  # Download PDF becomes a menu: the -zh suffix gives the 中文 chip, and each
-  # row shows its title.
+  # The book as a PDF, copied in by QuantEcon/book-networks'
+  # mystmd/scripts/publish.sh. With two, the theme's Download PDF becomes a
+  # menu. Each row shows a language chip (EN, or 中文 from the -zh suffix),
+  # then its title, then "PDF" and the size, so each title is that edition's
+  # own, in its own language, without the language's name or "PDF".
   downloads:
     - file: economic-networks.pdf
-      title: English
+      title: Economic Networks
     # The Chinese translation is this repository's own file, not generated
     # from the LaTeX source.
     - file: economic-networks-zh.pdf
-      title: 中文
+      title: 经济网络
   bibliography:
     - references.bib
   # Book-mode numbering as in print: chapters 1-5, then the appendix as
