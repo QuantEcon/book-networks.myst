@@ -87,19 +87,23 @@ jobs:
         with:
           name: html
           path: _build/html
-      # Pinned to v0.25.0, the first release whose preview-cloudflare deploys to
-      # a Worker, until its rollback window closes (2026-12-20); then back to v0.
-      - uses: quantecon/actions/preview-cloudflare@v0.25.0
+      # On v0 since v0.25.0 stood through the Sunday canary run of 2026-12-20,
+      # the rule QuantEcon/actions#402 sets for moving QuantEcon/lectures to
+      # Workers mode, applied here. The job needs v0.25.0 or later, the first
+      # release whose preview-cloudflare deploys to a Worker.
+      - uses: quantecon/actions/preview-cloudflare@v0
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
           cloudflare-account-id: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           worker-name: book-networks-preview
           account-subdomain: quantecon
           build-dir: _build/html
+          engine: mystmd   # as build-lectures above
           # The book's pages are at the repository root, which change
           # detection can't take as its directory, so it is off and the
           # comment gives the preview's address. With no checkout, this job
-          # holds no file from the repository.
+          # holds no file from the repository. toc-file is left unset, since
+          # the action doesn't use it with change detection off.
           lectures-dir: ''
 
   deploy:
