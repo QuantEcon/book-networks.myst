@@ -9,8 +9,11 @@ site:
   # markers and captions itself, gives every content image a white ground in
   # the dark colour scheme, puts the PDF download, a Cite menu and the source
   # in the masthead of every page, and opens in the light colour scheme unless
-  # the reader has chosen otherwise with its toggle.
-  template: https://github.com/QuantEcon/quantecon-theme.mystmd/releases/download/book-v0.2.0/quantecon-theme-book.zip
+  # the reader has chosen otherwise with its toggle. From book-v0.2.1 an
+  # environment's title takes a line of its own over a list, display maths or
+  # code, so an algorithm's title sits above its first step, and a
+  # fourth-level heading is bold and upright, as the PDF sets them.
+  template: https://github.com/QuantEcon/quantecon-theme.mystmd/releases/download/book-v0.2.1/quantecon-theme-book.zip
   options:
     default_color_scheme: light
     # For the canonical link, og:url and the URLs in sitemap.xml and robots.txt.
