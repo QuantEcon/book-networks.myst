@@ -87,9 +87,9 @@ jobs:
         with:
           name: html
           path: _build/html
-      # On v0 again since v0.25.0's rollback window closed (2026-12-20).
-      # v0.25.0 is the first release whose preview-cloudflare deploys to a
-      # Worker, and the job was pinned to it until then.
+      # On v0 again since v0.25.0 stood through the Sunday canary run of
+      # 2026-12-20 (QuantEcon/actions#402). The job needs v0.25.0 or later,
+      # the first release whose preview-cloudflare deploys to a Worker.
       - uses: quantecon/actions/preview-cloudflare@v0
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
