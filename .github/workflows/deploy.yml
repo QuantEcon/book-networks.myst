@@ -87,9 +87,10 @@ jobs:
         with:
           name: html
           path: _build/html
-      # On v0 again since v0.25.0 stood through the Sunday canary run of
-      # 2026-12-20 (QuantEcon/actions#402). The job needs v0.25.0 or later,
-      # the first release whose preview-cloudflare deploys to a Worker.
+      # On v0 since v0.25.0 stood through the Sunday canary run of 2026-12-20,
+      # the rule QuantEcon/actions#402 sets for moving QuantEcon/lectures to
+      # Workers mode, applied here. The job needs v0.25.0 or later, the first
+      # release whose preview-cloudflare deploys to a Worker.
       - uses: quantecon/actions/preview-cloudflare@v0
         with:
           cloudflare-api-token: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
