@@ -41,13 +41,13 @@ jobs:
         with:
           node-version: 22.x
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Install MyST Markdown (QuantEcon fork, qe-v17)
+      - name: Install MyST Markdown (QuantEcon fork, qe-v19)
         # The same renderer as the deploy below.
         working-directory: /tmp
         run: |
           git clone https://github.com/QuantEcon/mystmd.git qe-mystmd
           cd qe-mystmd
-          git checkout qe-v17
+          git checkout qe-v19
           bun install
           bun run build
           npm install -g /tmp/qe-mystmd/packages/mystmd
@@ -127,7 +127,7 @@ jobs:
         with:
           node-version: 22.x
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-      - name: Install MyST Markdown (QuantEcon fork, qe-v17)
+      - name: Install MyST Markdown (QuantEcon fork, qe-v19)
         # The QuantEcon fork: book-mode numbering, shared and section-scoped
         # proof counters, (i)/(a) list parsing. See
         # https://github.com/QuantEcon/mystmd/blob/main/quantecon/README.md
@@ -144,11 +144,23 @@ jobs:
         # run 49280320226), which built this edition at 40a374a with both:
         # exit 0, identical warnings, numbering and styled lists, and every
         # site JSON file and HTML page identical.
+        # qe-v19 (still mystmd 1.15.0) was validated against qe-v17 on
+        # 2026-12-21 by the release test (QuantEcon/test-quantecon-mystmd
+        # run 50784846378), which built this edition at ed289e8 with both:
+        # exit 0, identical warnings, numbering and styled lists, and every
+        # site JSON file and HTML page identical once the hashes in copied
+        # files' names are set aside. Those names are what changes: qe-v18
+        # names each copied file (the PDFs, images) by a hash of its content
+        # (QuantEcon/mystmd#243), where the old hash took in the checkout's
+        # file times and so changed at every deploy. Each address changes
+        # once, at the first deploy on qe-v19, and then holds until the file
+        # does. qe-v19's own change, an Appendices heading in a book with
+        # parts (QuantEcon/mystmd#249), leaves this edition as it was.
         working-directory: /tmp
         run: |
           git clone https://github.com/QuantEcon/mystmd.git qe-mystmd
           cd qe-mystmd
-          git checkout qe-v17
+          git checkout qe-v19
           bun install
           bun run build
           npm install -g /tmp/qe-mystmd/packages/mystmd
